@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS dependencies
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS dependencies
 
 ARG APP_VERSION=0.0.0+unknown
 ENV SETUPTOOLS_SCM_PRETEND_VERSION_FOR_SEASONAL_VCAPTCHA=${APP_VERSION}
@@ -13,7 +13,7 @@ COPY lib ./lib
 RUN uv pip install --prefix=/install --no-cache -r requirements.txt \
     && uv pip install --prefix=/install --no-cache --no-deps .
 
-FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS runtime-files
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS runtime-files
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
